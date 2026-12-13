@@ -23,7 +23,8 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from answer import (REFUSAL, REFUSAL_INSUFFICIENT, REFUSAL_NO_CANDIDATE, SCOPE_NOTE,
-                    build_messages, check_citation, out_of_scope_note, relevance_gate)
+                    build_messages, check_citation, out_of_scope_note,
+                    refusal_hint, relevance_gate)
 from llm import chat
 from pipeline import load_resources, retrieve
 
@@ -91,14 +92,14 @@ def ask(req: AskRequest):
         return AskResponse(question=req.question, answer=REFUSAL_INSUFFICIENT, refused=True,
                            citations=[], invalid_citations=[],
                            sources=[Source(id=h["id"], chapter=h["章"], text=h["正文"]) for h in hits],
-                           note="自检判定：条文与问题的核心诉求不同，已拒绝作答")
+                           note=refusal_hint(req.question) or "自检判定：条文与问题的核心诉求不同，已拒绝作答")
 
     answer, _ = chat(build_messages(req.question, hits))
     info = check_citation(answer, hits)
     refused = REFUSAL[:8] in answer
 
     # 情况二：有候选但模型判断答不了
-    note = SCOPE_NOTE if refused else ""
+    note = (refusal_hint(req.question) or SCOPE_NOTE) if refused else ""
 
     return AskResponse(
         question=req.question,
@@ -127,8 +128,8 @@ PAGE = """<!doctype html>
  .chip:hover{border-color:#2563eb;color:#2563eb}
 </style></head><body>
 <h1>法律条文问答</h1>
-<p style="font-size:13px;color:#666;margin:0 0 6px">收录《中华人民共和国民法典》1260 条。可回答合同、租赁、借贷、买卖、婚姻家庭、继承、物权、侵权责任等七编范围内的问题。</p>
-<p style="font-size:13px;color:#666;margin:0 0 8px">劳动、刑事、诉讼程序、司法解释不在范围内，遇到这类问题会给出说明。</p>
+<p style="font-size:13px;color:#666;margin:0 0 6px">收录《中华人民共和国民法典》1260 条与《中华人民共和国劳动合同法》98 条。可回答合同、租赁、借贷、买卖、婚姻家庭、继承、物权、侵权责任，以及试用期、工资、加班、解雇等劳动法问题。</p>
+<p style="font-size:13px;color:#666;margin:0 0 8px">刑事、诉讼程序、司法解释不在范围内，遇到这类问题会给出说明。</p>
 <div id="examples" style="margin-bottom:10px"></div>
 <textarea id="q" placeholder="例如：中介瞒着我说房子有问题，还要收中介费吗"></textarea>
 <button id="go">提问</button>

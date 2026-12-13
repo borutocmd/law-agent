@@ -21,7 +21,7 @@ from sentence_transformers import SentenceTransformer, CrossEncoder
 
 # ------------------------------------------------------------------ 配置
 ROOT = "/home/muli/project/NLP_lab"
-JSONL = "/mnt/d/workspace/law-agent/data/民法典.jsonl"
+DATA_DIR = "/mnt/d/workspace/law-agent/data"   # 目录下所有 *.jsonl 都会被加载
 EMB_MODEL = ROOT + "/models/embeddings_model"
 RERANK_MODEL = ROOT + "/models/bge-reranker-base"
 
@@ -48,7 +48,11 @@ def load_resources(device="cpu"):
         index    FAISS 向量索引
         reranker 交叉编码器
     """
-    recs = [json.loads(l) for l in open(JSONL, encoding="utf-8") if l.strip()]
+    import glob
+    files = sorted(glob.glob(DATA_DIR + "/*.jsonl"))
+    recs = []
+    for path in files:
+        recs.extend(json.loads(l) for l in open(path, encoding="utf-8") if l.strip())
 
     bm25 = BM25Okapi([tokenize(r["正文"]) for r in recs])
 

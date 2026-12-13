@@ -280,10 +280,12 @@
     },
     {
       "q": "试用期最长多久",
-      "gold": [],
-      "type": "拒答",
+      "gold": [
+        "劳动合同法-19"
+      ],
+      "type": "单条事实",
       "lexical_gap": null,
-      "level": "refuse",
+      "level": "easy",
       "query_style": "口语"
     },
     {

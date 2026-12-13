@@ -27,13 +27,14 @@ from answer import REFUSAL, build_messages, check_citation, relevance_gate
 from llm import chat
 from pipeline import load_resources, retrieve
 
-GOLD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "gold_民法典.json")
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 TOP_K = 8
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 20
+LAW = sys.argv[2] if len(sys.argv) > 2 else ""     # 按法名过滤，如 劳动合同法
 
 
 def baseline(res, question):
-    """毕设版的固定流程：查一次，自检，生成或拒答。"""
+    """固定流程：查一次，自检，生成或拒答。"""
     hits = retrieve(res, question, top_k=TOP_K)
     usable, _ = relevance_gate(question, hits, chat)
     if not usable:
@@ -45,7 +46,13 @@ def baseline(res, question):
 
 
 def main():
-    items = [it for it in json.load(open(GOLD, encoding="utf-8"))["items"] if it["gold"]]
+    import glob
+    items = []
+    for path in sorted(glob.glob(os.path.join(DATA_DIR, "gold_*.json"))):
+        items.extend(json.load(open(path, encoding="utf-8"))["items"])
+    items = [it for it in items if it["gold"]]
+    if LAW:
+        items = [it for it in items if any(g.startswith(LAW) for g in it["gold"])]
     rng = random.Random(41)
     picks = rng.sample(items, min(N, len(items)))
     res = load_resources()
