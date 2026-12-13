@@ -11,7 +11,7 @@
       "type": "单条事实",
       "query_style": "口语",
       "lexical_gap": 0.4,
-      "level": "hard"
+      "level": "easy"
     },
     {
       "q": "试用期工资给多少算合法",
@@ -23,8 +23,8 @@
       ],
       "type": "单条事实",
       "query_style": "口语",
-      "lexical_gap": 0.33,
-      "level": "hard"
+      "lexical_gap": 0.667,
+      "level": "easy"
     },
     {
       "q": "试用期公司说不要我了，能让我直接走吗",
@@ -36,8 +36,8 @@
       ],
       "type": "单条事实",
       "query_style": "口语",
-      "lexical_gap": 0.75,
-      "level": "hard"
+      "lexical_gap": 0.25,
+      "level": "easy"
     },
     {
       "q": "没签劳动合同，能要双倍工资吗",
@@ -49,8 +49,8 @@
       ],
       "type": "单条事实",
       "query_style": "口语",
-      "lexical_gap": 0.6,
-      "level": "hard"
+      "lexical_gap": 0.4,
+      "level": "easy"
     },
     {
       "q": "干了五年被裁员，补偿怎么算",
@@ -63,8 +63,8 @@
       ],
       "type": "多条规定",
       "query_style": "口语",
-      "lexical_gap": 0.67,
-      "level": "hard"
+      "lexical_gap": 0.333,
+      "level": "easy"
     },
     {
       "q": "公司违法把我开除了，能要多少赔偿",
@@ -76,7 +76,7 @@
       ],
       "type": "单条事实",
       "query_style": "口语",
-      "lexical_gap": 0.8,
+      "lexical_gap": 0.0,
       "level": "hard"
     },
     {
@@ -90,7 +90,7 @@
       "type": "单条事实",
       "query_style": "口语",
       "lexical_gap": 0.5,
-      "level": "hard"
+      "level": "easy"
     },
     {
       "q": "我想辞职，要提前多久说",
@@ -102,8 +102,8 @@
       ],
       "type": "单条事实",
       "query_style": "口语",
-      "lexical_gap": 0.67,
-      "level": "hard"
+      "lexical_gap": 0.333,
+      "level": "easy"
     },
     {
       "q": "公司拖欠工资不发怎么办",
@@ -115,7 +115,7 @@
       ],
       "type": "单条事实",
       "query_style": "口语",
-      "lexical_gap": 1.0,
+      "lexical_gap": 0.0,
       "level": "hard"
     },
     {
@@ -128,8 +128,8 @@
       ],
       "type": "单条事实",
       "query_style": "口语",
-      "lexical_gap": 0.33,
-      "level": "hard"
+      "lexical_gap": 0.5,
+      "level": "easy"
     },
     {
       "q": "经济补偿的计算标准",
@@ -141,7 +141,7 @@
       ],
       "type": "单条事实",
       "query_style": "术语",
-      "lexical_gap": 0.0,
+      "lexical_gap": 1.0,
       "level": "easy"
     },
     {
@@ -154,7 +154,7 @@
       ],
       "type": "单条事实",
       "query_style": "术语",
-      "lexical_gap": 0.0,
+      "lexical_gap": 1.0,
       "level": "easy"
     },
     {
@@ -167,7 +167,7 @@
       ],
       "type": "单条事实",
       "query_style": "术语",
-      "lexical_gap": 0.0,
+      "lexical_gap": 1.0,
       "level": "easy"
     },
     {
@@ -180,8 +180,122 @@
       ],
       "type": "单条事实",
       "query_style": "术语",
-      "lexical_gap": 0.0,
+      "lexical_gap": 1.0,
       "level": "easy"
+    },
+    {
+      "q": "公司裁员要先通知工会吗",
+      "gold": [
+        "劳动合同法-41"
+      ],
+      "core": [
+        "劳动合同法-41"
+      ],
+      "type": "单条事实",
+      "query_style": "口语",
+      "lexical_gap": 0.5,
+      "level": "easy"
+    },
+    {
+      "q": "怀孕了，公司没有别的理由，能开除我吗",
+      "gold": [
+        "劳动合同法-42"
+      ],
+      "core": [
+        "劳动合同法-42"
+      ],
+      "type": "单条事实",
+      "query_style": "口语",
+      "lexical_gap": 0.0,
+      "level": "hard"
+    },
+    {
+      "q": "离职时公司不给开离职证明怎么办",
+      "gold": [
+        "劳动合同法-50"
+      ],
+      "core": [
+        "劳动合同法-50"
+      ],
+      "type": "单条事实",
+      "query_style": "口语",
+      "lexical_gap": 0.2,
+      "level": "easy"
+    },
+    {
+      "q": "劳务派遣的工人工资该由谁发",
+      "gold": [
+        "劳动合同法-58"
+      ],
+      "core": [
+        "劳动合同法-58"
+      ],
+      "type": "单条事实",
+      "query_style": "口语",
+      "lexical_gap": 0.667,
+      "level": "easy"
+    },
+    {
+      "q": "劳务派遣只能用在什么岗位",
+      "gold": [
+        "劳动合同法-66"
+      ],
+      "core": [
+        "劳动合同法-66"
+      ],
+      "type": "单条事实",
+      "query_style": "术语",
+      "lexical_gap": 1.0,
+      "level": "easy"
+    },
+    {
+      "q": "兼职每天最多干几个小时",
+      "gold": [
+        "劳动合同法-68"
+      ],
+      "core": [
+        "劳动合同法-68"
+      ],
+      "type": "单条事实",
+      "query_style": "口语",
+      "lexical_gap": 0.2,
+      "level": "easy"
+    },
+    {
+      "q": "兼职的工资多久结一次",
+      "gold": [
+        "劳动合同法-72"
+      ],
+      "core": [
+        "劳动合同法-72"
+      ],
+      "type": "单条事实",
+      "query_style": "口语",
+      "lexical_gap": 0.0,
+      "level": "hard"
+    },
+    {
+      "q": "员工违反竞业限制给公司造成损失要赔吗",
+      "gold": [
+        "劳动合同法-90"
+      ],
+      "core": [
+        "劳动合同法-90"
+      ],
+      "type": "单条事实",
+      "query_style": "口语",
+      "lexical_gap": 0.714,
+      "level": "easy"
+    },
+    {
+      "q": "试用期最长多久",
+      "gold": [
+        "劳动合同法-19"
+      ],
+      "type": "单条事实",
+      "lexical_gap": 0.333,
+      "level": "easy",
+      "query_style": "口语"
     }
   ]
 }

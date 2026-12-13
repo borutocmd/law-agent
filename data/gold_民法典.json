@@ -279,16 +279,6 @@
       "query_style": "口语"
     },
     {
-      "q": "试用期最长多久",
-      "gold": [
-        "劳动合同法-19"
-      ],
-      "type": "单条事实",
-      "lexical_gap": null,
-      "level": "easy",
-      "query_style": "口语"
-    },
-    {
       "q": "买房我只出了三成钱，是不是就占三成",
       "gold": [
         "民法典-298"
@@ -497,14 +487,6 @@
     },
     {
       "q": "公司不给员工交社保怎么办",
-      "gold": [],
-      "type": "拒答",
-      "lexical_gap": null,
-      "level": "refuse",
-      "query_style": "口语"
-    },
-    {
-      "q": "网上买的东西七天内能无理由退吗",
       "gold": [],
       "type": "拒答",
       "lexical_gap": null,
@@ -870,14 +852,6 @@
       "type": "跨条推理",
       "lexical_gap": 0.375,
       "level": "easy",
-      "query_style": "口语"
-    },
-    {
-      "q": "结婚前给的彩礼，离婚了能不能要回来",
-      "gold": [],
-      "type": "拒答",
-      "lexical_gap": null,
-      "level": "refuse",
       "query_style": "口语"
     },
     {

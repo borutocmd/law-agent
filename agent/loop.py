@@ -24,7 +24,7 @@ import torch
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "core"))
 
-from answer import (REFUSAL_INSUFFICIENT, build_messages, check_citation,
+from answer import (REFUSAL, REFUSAL_INSUFFICIENT, build_messages, check_citation,
                     out_of_scope_note, relevance_gate)
 from llm import chat
 from pipeline import _rerank_text, load_resources, retrieve
@@ -103,8 +103,9 @@ def answer_with_loop(res, question, max_rounds=MAX_ROUNDS, verbose=False):
             final = cumulative
             ans, _ = chat(build_messages(question, final))
             info = check_citation(ans, final)
+            # 模型可能在自检放行后仍自行拒答，这里如实记录，避免统计口径失真
             return {
-                "answer": ans.strip(), "refused": False, "rounds": round_no,
+                "answer": ans.strip(), "refused": REFUSAL[:8] in ans, "rounds": round_no,
                 "queries": tried, "citations": info["cited"],
                 "invalid": info["invalid"], "sources": final,
             }

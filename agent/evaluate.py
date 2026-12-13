@@ -49,10 +49,14 @@ def main():
     import glob
     items = []
     for path in sorted(glob.glob(os.path.join(DATA_DIR, "gold_*.json"))):
-        items.extend(json.load(open(path, encoding="utf-8"))["items"])
+        name = os.path.basename(path)
+        part = json.load(open(path, encoding="utf-8"))["items"]
+        # 第二个参数可以选整套文件（gold_跨法.json → 传 跨法），也可以按法名过滤题目
+        if LAW and name != "gold_%s.json" % LAW:
+            part = [it for it in part
+                    if any(g.startswith(LAW) for g in it["gold"]) or LAW in it.get("type", "")]
+        items.extend(part)
     items = [it for it in items if it["gold"]]
-    if LAW:
-        items = [it for it in items if any(g.startswith(LAW) for g in it["gold"])]
     rng = random.Random(41)
     picks = rng.sample(items, min(N, len(items)))
     res = load_resources()

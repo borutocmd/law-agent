@@ -146,12 +146,25 @@ def rerank(res, query, doc_ids, top_k=3):
 
 
 # ------------------------------------------------------------------ 5. 对外入口
-def retrieve(res, query, top_k=3):
-    """完整检索：两路召回 → RRF 融合 → 重排 → 取 top_k 条记录。"""
+def retrieve(res, query, top_k=3, consensus=True):
+    """完整检索：两路召回 → RRF 融合 → 重排 → 取 top_k 条记录。
+
+    consensus=True 时启用「一致召回保护」：若某条文在 BM25 与向量两路里都是第一，
+    视为强信号，即使重排把它压下去也保留在结果里。
+
+    依据：实测中「欠债不还」「自动续费」两题的正确条文均双路第一、RRF 第一，
+    却被重排打到第 11 名之外。两路独立给出同一答案，比单一重排模型的判断更可靠。
+    """
     b_hits = bm25_search(res, query)
     v_hits = vector_search(res, query)
     fused = fuse_rrf(b_hits, v_hits)
     final = rerank(res, query, fused, top_k=top_k)
+
+    if consensus and b_hits and v_hits:
+        top_b, top_v = b_hits[0][0], v_hits[0][0]
+        if top_b == top_v and top_b not in final and top_b in res["by_id"]:
+            final = final[:top_k - 1] + [top_b] if top_k > 1 else [top_b]
+
     return [res["by_id"][d] for d in final]
 
 

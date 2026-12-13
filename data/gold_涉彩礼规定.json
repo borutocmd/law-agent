@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "q": "结婚前给的彩礼，离婚了能不能要回来",
+      "gold": [
+        "涉彩礼规定-5"
+      ],
+      "type": "单条事实",
+      "lexical_gap": null,
+      "level": "easy",
+      "query_style": "口语"
+    }
+  ]
+}
